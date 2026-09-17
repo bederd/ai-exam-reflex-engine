@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+
+# Tauri
+src-tauri/target
+
+# App-owned state (kullanıcının ALES klasöründe)
+.ales/
