@@ -1,95 +1,58 @@
-# AI Exam Reflex Engine (ALES) 🧠⚡
+# AI Exam Reflex Engine (ALES)
 
-An intelligent study assistant and cognitive reflex training system designed for standardized numerical reasoning exams (e.g., ALES Quantitative). 
+Desktop study tool and structured error-analysis workflow for timed numerical reasoning exams (ALES Quantitative).
 
-Instead of acting as a passive calculator or simply regurgitating textbook solutions, this engine focuses on **cognitive problem-solving strategies**: diagnosing underlying thinking bottlenecks, categorizing mental hesitation patterns, and dynamically generating targeted drill questions to reinforce mathematical reflexes under strict time constraints.
+In timed exams like ALES, most mistakes come from slow problem framing or falling into long algebraic brute-force paths rather than missing a formula. Standard answer keys show the final calculation, not how to read the question in the first 5 seconds. This repo pairs a Tauri/React desktop app with explicit diagnostic and drill-generation protocols to track recurring errors and train faster heuristics.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?logo=typescript)
-![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)
-![Tauri](https://img.shields.io/badge/Tauri-v2-FFC131?logo=tauri&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?logo=vite&logoColor=white)
-![LLM Protocols](https://img.shields.io/badge/LLM-Prompt%20Engineering-green)
+## Core Components
 
----
+1. **Diagnostic Error Log (`hata-defteri.md`):** Classifies each mistake by the missed reflex (such as boundary checks in absolute values or parity checks in integer equations).
+2. **Reflex Card (`refleks-karnesi.md`):** Maps recurring problem types to short decision rules for the first step.
+3. **Drill Generation Protocol (`soru-uret-protokolu.md`):** Produces 3 to 5 targeted questions per weak pattern, designed so brute-force calculation is penalized by numbers or time limits.
+4. **Desktop App (`ales-app/`):** React, TypeScript, and Tauri v2 interface for tracking drill progress, timing stats, and error categories.
 
-## 🎯 What Problem Does It Solve?
+## Protocols
 
-In standardized timed exams like ALES (Academic Personnel and Postgraduate Education Entrance Exam):
-- Most wrong answers do not stem from a lack of formula knowledge; they stem from **slow problem framing** or selecting an inefficient algebraic brute-force path instead of recognizing structural patterns.
-- Traditional answer keys only show *how to calculate the final number*, not *how to orient your mind in the first 5 seconds*.
+### Analysis Protocol (`analiz-protokolu.md`)
+Evaluates each solved exam question on four dimensions:
+- **Mental Orientation:** Which structural pattern to spot in the first 5 seconds.
+- **Trap / Bottleneck:** Where time loss or sign mistakes typically happen.
+- **Fast-Track Reflex:** Direct path (factoring, digit analysis, elimination).
+- **Time Check:** Whether the question stayed under 60 seconds.
 
-**AI Exam Reflex Engine** introduces a systematic framework that:
-1. **Audits Diagnostic Errors:** Breaks down each mistake into the exact missed reflex (e.g., boundary condition checking in absolute values, parity analysis in integer equations).
-2. **Maintains a Dynamic Reflex Card (`refleks-karnesi.md`):** Catalogs repeating failure modes and links them directly to mental heuristics ("How to orient your thinking").
-3. **Generates Targeted Drills (`soru-uret-protokolu.md`):** Uses prompt engineering protocols to author tailored, trick-specific exercises targeting the student's weakest areas.
-4. **Desktop Dashboard (`ales-app`):** Provides an interactive UI built with React and Tauri v2 to track drill progress, timer stats, and error categories.
+### Question Generation Protocol (`soru-uret-protokolu.md`)
+Generates calibrated drills with step-by-step strategic hints separated from the numeric answer.
 
----
+## Project Structure
 
-## 🏗️ Architecture & Project Structure
-
-```
-ALES/
-├── ales-app/                 # Interactive Desktop / Web Application
-│   ├── src/                  # React + TypeScript frontend
-│   │   ├── components/       # UI widgets, error lists, drill cards
-│   │   ├── screens/          # Dashboard, analysis viewer, drill runner
-│   │   └── lib/              # State management & data helpers
-│   ├── src-tauri/            # Tauri v2 native desktop runner (Rust)
+```text
+ai-exam-reflex-engine/
+├── ales-app/                 # React + TypeScript + Tauri v2 desktop/web app
+│   ├── src/                  # Components, screens, state helpers
+│   ├── src-tauri/            # Rust / Tauri v2 desktop wrapper
 │   └── package.json
-│
-├── analiz-protokolu.md       # Diagnostic Engine: LLM protocol for processing exam results
-├── soru-uret-protokolu.md    # Generation Engine: Protocol for creating trick-specific questions
-├── refleks-karnesi.md        # The evolving knowledge base of problem types & mental reflexes
-├── hata-defteri.md           # Continuous error log & strategic counter-measures
-├── zaman-strateji.md         # 150-minute multi-pass exam time management playbook
-│
-├── denemeler/                # Exam archives & question analyses
-│   └── 2023-ales-1-sayisal/  # Real exam case study with step-by-step cognitive analysis
-└── alistirmalar/             # Generated drill sets (e.g., absolute value, probability)
+├── analiz-protokolu.md       # Diagnostic protocol for completed exams
+├── soru-uret-protokolu.md    # Targeted drill generation protocol
+├── refleks-karnesi.md        # Catalog of problem types and heuristics
+├── hata-defteri.md           # Running error log and countermeasures
+├── zaman-strateji.md         # 150-minute multi-pass exam pacing plan
+├── denemeler/                # Exam analyses (e.g., 2023 ALES-1 Quantitative)
+└── alistirmalar/             # Generated drill sets
 ```
 
----
+## Running the App
 
-## 🔬 Core Protocols (How It Works)
+Prerequisites: Node.js 18+ (and Rust/Cargo for native desktop builds).
 
-### 1. Analysis Protocol (`analiz-protokolu.md`)
-When a completed exam is ingested, the engine evaluates each question across 4 strict dimensions:
-- **🧠 Mental Orientation:** What pattern should you recognize within the first 5 seconds?
-- **⚠️ Bottleneck / Trap:** Where do students typically lose time or make sign errors?
-- **⚡ Fast-Track Reflex:** What is the optimal strategy (factoring, digit analysis, visual elimination)?
-- **⏱️ Time Assessment:** Did the solution take under 60 seconds, or did it require a multi-step algebraic diversion?
-
-### 2. Question Generation Protocol (`soru-uret-protokolu.md`)
-Generates 3 to 5 calibrated questions per trick:
-- Calibrated to enforce the specific reflex (brute-force solving must be intentionally penalized by high exponent values or tight time limits).
-- Hidden answer explanations that reveal *only the strategic thinking flow* before revealing the numeric solution.
-
----
-
-## 💻 Running the Desktop App (`ales-app`)
-
-The application can be run both as a modern web dashboard or packaged as a native desktop app via Tauri v2.
-
-### Prerequisites
-- Node.js 18+
-- (Optional for Desktop build) Rust & Cargo
-
-### Setup & Run Web Dev Server
+Web dev server:
 ```bash
 cd ales-app
 npm install
 npm run dev
 ```
-Open `http://localhost:5173` to explore the dashboard.
 
-### Run as Native Desktop App (Tauri)
+Native desktop app (Tauri v2):
 ```bash
 cd ales-app
 npm run tauri dev
 ```
-
----
-
-## 📄 License & Status
-This project was developed for personal cognitive training and quantitative reasoning research. Open-sourced under the MIT License.
